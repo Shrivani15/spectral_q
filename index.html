@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpectralQ - Intelligent Rice Classification</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-mark">
+                    <i class="fa-solid fa-bowl-rice"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">SpectralQ</span>
+                    <span class="logo-tagline">Rice Spectral Intelligence</span>
+                </div>
+            </a>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#try-classifier" class="nav-link">Try Classifier</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li>
+                    <a href="#" class="btn btn-login" id="login-btn">
+                        <i class="fa-regular fa-user"></i>
+                        <span>Login / Sign Up</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-login">&times;</span>
+            <h2>Login to SpectralQ</h2>
+            <p class="modal-subtitle">Access your dashboard and saved analyses.</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password <span class="required">*</span></label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Login</button>
+                <p class="auth-hint">
+                    New to SpectralQ?
+                    <a href="#" id="show-signup">Create an account</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div id="signup-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-signup">&times;</span>
+            <h2>Create Your Account</h2>
+            <p class="modal-subtitle">Join SpectralQ to analyze rice quality and storage age.</p>
+
+            <!-- Sign Up Form -->
+            <form id="signup-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="signup-firstname">First Name <span class="required">*</span></label>
+                        <input type="text" id="signup-firstname" placeholder="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-lastname">Last Name <span class="required">*</span></label>
+                        <input type="text" id="signup-lastname" placeholder="Doe" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email <span class="required">*</span></label>
+                    <input type="email" id="signup-email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-organization">Organization</label>
+                    <input type="text" id="signup-organization" placeholder="University or Company">
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password <span class="required">*</span></label>
+                    <input type="password" id="signup-password" placeholder="Create a strong password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm-password">Confirm Password <span class="required">*</span></label>
+                    <input type="password" id="signup-confirm-password" placeholder="Re-enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Create Account
+                </button>
+                <p class="auth-hint">
+                    Already have an account?
+                    <a href="#" id="show-login">Login here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        <span>Web-based Spectroscopic Decision Support</span>
+                    </div>
+                    <h1>Intelligent Rice Classification</h1>
+                    <p class="subtitle">
+                        Analyze rice quality and storage age using spectral signatures and image-based features.
+                        Turn raw spectra and images into clear, actionable quality decisions.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#try-classifier" class="btn btn-primary">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            Try Rice Classifier
+                        </a>
+                        <a href="#how-it-works" class="btn btn-outline hero-outline">
+                            <i class="fa-solid fa-circle-info"></i>
+                            How It Works
+                        </a>
+                    </div>
+                    <div class="hero-metrics">
+                        <div class="metric">
+                            <span class="metric-value">Rice Image</span>
+                            <span class="metric-label">Classification</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">Spectral</span>
+                            <span class="metric-label">NIR Analysis</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-value">MobileNetV2</span>
+                            <span class="metric-label">Feature Extraction</span>
+                        </div>
+                    
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-card">
+                        <img src="https://media.istockphoto.com/id/519309790/photo/pile-of-raw-basmati-rice-with-a-spoon.jpg?s=612x612&w=0&k=20&c=A9A87HykypkOo5qLMQm6bZjBQn83NE1NHMppw8-6Tnc="
+                             alt="Rice Sample Analysis"
+                             class="hero-img">
+                        <div class="hero-overlay-card">
+                            <p class="small-label">Sample Snapshot</p>
+                            <p class="small-value">Long-grain rice – spectral profile loaded</p>
+                            <div class="chip-row">
+                                <span class="chip">Moisture: 13.2%</span>
+                                <span class="chip">NIR bands: 900–1700 nm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator">
+                <a href="#about" class="scroll-down">
+                    <i class="fas fa-chevron-down"></i>
+                </a>
+            </div>
+    
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2>About SpectralQ</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>
+                        <strong>SpectralQ</strong> is a web-based decision support system for rice quality and age classification.
+                        It combines near-infrared (NIR) and visible spectral information with image-based features to provide
+                        objective, reproducible assessments of rice samples.
+                    </p>
+                    <p>
+                        Designed for researchers, quality-control laboratories, and supply-chain stakeholders, SpectralQ
+                        helps standardize evaluation workflows, reduce subjectivity, and accelerate experimentation in
+                        spectroscopic rice analysis.
+                    </p>
+                    <ul class="about-list">
+                        <li><i class="fa-solid fa-check"></i> Supports spectral and image-based workflows</li>
+                        <li><i class="fa-solid fa-check"></i> Explains how each parameter contributes to classification</li>
+                        <li><i class="fa-solid fa-check"></i> Built for academic and research environments</li>
+                    </ul>
+                </div>
+                <div class="about-image">
+                    <div class="spectral-placeholder">
+                        <i class="fas fa-chart-line"></i>
+                        <p>Spectral Intensity Profile</p>
+                        <span class="placeholder-subtext">Example visualization of rice spectral signatures</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section bg-light">
+        <div class="container">
+            <h2>How SpectralQ Classifies Rice</h2>
+            <p class="section-subtitle">
+                Key parameters used in the model and the rice classes predicted in this project.
+            </p>
+            
+            <div class="parameters-grid">
+                <div class="parameter-card">
+                    <div class="parameter-icon">
+                        <i class="fas fa-wave-square"></i>
+                    </div>
+                    <h3>Spectral Intensity at Key Wavelengths</h3>
+                    <p>
+                        Measures light absorption and reflectance at well-chosen NIR and visible bands
+                        to capture biochemical signatures linked to rice ageing and quality.
+                    </p>
+                </div>
+                
+                <div class="parameter-card">
+                    <div class="parameter-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Moisture Content</h3>
+                    <p>
+                        Estimates moisture levels that strongly influence storage stability, texture,
+                        and degradation rate during long-term storage.
+                    </p>
+                </div>
+                
+                <div class="parameter-card">
+                    <div class="parameter-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Color & Texture Features</h3>
+                    <p>
+                        Extracts color distribution, grain brightness, and surface texture patterns
+                        from images to detect subtle changes due to ageing and processing conditions.
+                    </p>
+                </div>
+                
+                <div class="parameter-card">
+                    <div class="parameter-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Storage Duration Indicators</h3>
+                    <p>
+                        Learns relationships between spectral patterns and known storage durations,
+                        capturing time-dependent biochemical transformations.
+                    </p>
+                </div>
+                
+                <div class="parameter-card">
+                    <div class="parameter-icon">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <h3>Protein / Starch Signatures</h3>
+                    <p>
+                        Utilizes bands sensitive to protein and starch fractions, which influence
+                        cooking quality, aroma, and overall sensory characteristics.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- RICE TYPES WE ANALYZE -->
+            <div class="rice-types-section-main">
+                <h3>Rice Types We Analyze</h3>
+                <p class="flow-intro">
+                    SpectralQ supports analysis of various rice types, each with unique spectral signatures and quality characteristics.
+                </p>
+                <div class="rice-types-grid">
+                    <div class="rice-type-card">
+                        <div class="rice-icon">🌾</div>
+                        <h4>Basmati Rice</h4>
+                        <p>Long-grain aromatic rice, aged for premium quality with distinct fragrance</p>
+                    </div>
+                    <div class="rice-type-card">
+                        <div class="rice-icon">🍚</div>
+                        <h4>Jasmine Rice</h4>
+                        <p>Fragrant long-grain rice with subtle floral notes and soft texture</p>
+                    </div>
+                    <div class="rice-type-card">
+                        <div class="rice-icon">🌾</div>
+                        <h4>Arborio Rice</h4>
+                        <p>Short-grain Italian rice with high starch content, ideal for risotto</p>
+                    </div>
+                    <div class="rice-type-card">
+                        <div class="rice-icon">🍚</div>
+                        <h4>Brown Rice</h4>
+                        <p>Whole grain rice with bran layer intact, higher nutritional value</p>
+                    </div>
+                    <div class="rice-type-card">
+                        <div class="rice-icon">🌾</div>
+                        <h4>Sushi Rice</h4>
+                        <p>Short-grain Japanese rice with sticky texture, perfect for sushi</p>
+                    </div>
+                    <div class="rice-type-card">
+                        <div class="rice-icon">🍚</div>
+                        <h4>Wild Rice</h4>
+                        <p>Aquatic grass seed with nutty flavor and chewy texture</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RICE TYPES & TARGET CLASSES -->
+            <div class="process-flow">
+                <h3>Storage Age Classification</h3>
+                <p class="flow-intro">
+                    For this prototype, SpectralQ predicts storage-age based classes for white rice.
+                    Each class is defined using laboratory metadata and linked to its spectral pattern.
+                </p>
+                <div class="flow-steps">
+                    <div class="flow-step">
+                        <div class="step-number">A</div>
+                        <p>
+                            Fresh (0–3 months)
+                            <span class="step-desc">
+                                Recently harvested rice with relatively high moisture and bright, uniform appearance.
+                            </span>
+                        </p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-number">B</div>
+                        <p>
+                            Moderately Aged (3–6 months)
+                            <span class="step-desc">
+                                Common storage duration in practice; early changes in spectral bands and texture.
+                            </span>
+                        </p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-number">C</div>
+                        <p>
+                            Aged (6–12 months)
+                            <span class="step-desc">
+                                Noticeable reduction in moisture and visible colour shifts; used for certain cooking profiles.
+                            </span>
+                        </p>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-number">D</div>
+                        <p>
+                            Long-Stored (&gt; 12 months)
+                            <span class="step-desc">
+                                Strong ageing signatures in spectra; potential impact on flavour, aroma and breakage.
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- END RICE TYPES -->
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2>Our Services</h2>
+            <p class="section-subtitle">Modules that can be extended into a full deployment-ready solution.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fa-solid fa-bowl-rice"></i>
+                    </div>
+                    <h3>Rice Age Classification</h3>
+                    <p>
+                        Estimate storage duration categories using combined spectral and image-based
+                        descriptors derived from each sample.
+                    </p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-star-half-stroke"></i>
+                    </div>
+                    <h3>Quality Grading Support</h3>
+                    <p>
+                        Support standard grading protocols by quantifying color, uniformity, and
+                        defect levels from captured images.
+                    </p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Spectral Visualization</h3>
+                    <p>
+                        Visualize spectral signatures, key wavelength regions, and parameter
+                        contributions for transparent model interpretation.
+                    </p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-boxes-stacked"></i>
+                    </div>
+                    <h3>Batch Analysis</h3>
+                    <p>
+                        Run multiple samples in batches, enabling laboratories and research groups
+                        to process experiments efficiently.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Try Classifier Section -->
+    <section id="try-classifier" class="section bg-light">
+        <div class="container">
+            <h2>Try the Rice Classifier</h2>
+            <p class="section-subtitle">Upload a rice image to see a demo prediction with parameter-style feedback.</p>
+            
+            <div class="classifier-container">
+                <div class="upload-area" id="drop-area">
+                    <div class="upload-content">
+                        <i class="fas fa-cloud-arrow-up"></i>
+                        <h3>Drag & Drop Your Rice Image</h3>
+                        <p>or</p>
+                        <label for="file-upload" class="btn btn-outline">
+                            <i class="fa-regular fa-image"></i>
+                            Choose Image
+                        </label>
+                        <input type="file" id="file-upload" accept="image/*" style="display: none;">
+                        <p class="upload-hint">Supported formats: JPG, PNG • Recommended: top view of rice grains on a plain background.</p>
+                    </div>
+                </div>
+                
+                <div class="image-preview" id="image-preview" style="display: none;">
+                    <img id="preview" src="#" alt="Preview">
+                    <div class="preview-placeholder" id="preview-placeholder">
+                        <i class="fas fa-image"></i>
+                        <p>Image Preview</p>
+                    </div>
+                    <div class="preview-actions">
+                        <button id="classify-btn" class="btn btn-primary">
+                            <i class="fa-solid fa-microchip"></i>
+                            Classify Rice
+                        </button>
+                        <button id="change-image" class="btn btn-ghost">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            Change Image
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="result-panel" id="result-panel" style="display: none;">
+                    <h3>Classification Results </h3>
+                    <div class="result-content">
+                        <div class="result-summary">
+                            <div class="prediction">
+                                <span class="label">Rice Type</span>
+                                <span class="value" id="rice-type-result">-</span>
+                            </div>
+                            <div class="prediction">
+                                <span class="label">Storage Age</span>
+                                <span class="value" id="predicted-class">-</span>
+                            </div>
+                            <div class="confidence">
+                                <span class="label">Confidence</span>
+                                <span class="value" id="confidence">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="explanation">
+                            <h4>Analysis</h4>
+                            <p id="explanation-text">
+                                This is a demo output. In the deployed system, this prediction will be generated by a
+                                trained model that uses spectral intensities at specific wavelengths along with
+                                moisture, color, and texture features extracted from the uploaded rice image.
+                            </p>
+                        </div>
+                        
+                        <div class="parameter-contributions">
+                            <h4>Parameter-style Contributions</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Parameter</th>
+                                        <th>Estimated Value</th>
+                                        <th>Contribution</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="parameter-table">
+                                    <!-- Populated by script.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <p class="section-subtitle section-subtitle-center">
+                For academic collaborations, demos, or technical queries.
+            </p>
+            
+            <div class="contact-container">
+                <form id="contact-form" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" placeholder="Your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contact-email">Email <span class="required">*</span></label>
+                        <input type="email" id="contact-email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message <span class="required">*</span></label>
+                        <textarea id="message" name="message" rows="5" placeholder="Tell us how you plan to use SpectralQ..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary full-width">
+                        <i class="fa-regular fa-paper-plane"></i>
+                        Send Message
+                    </button>
+                    <p id="contact-status" class="form-status" style="display:none;"></p>
+                </form>
+                
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@spectralq.example</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91-000-000-0000</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-location-dot"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Department of Electronics & Communication, Research Campus</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section (Hidden by default) -->
+    <section id="dashboard" class="section" style="display: none;">
+        <div class="container">
+            <h2>User Dashboard</h2>
+            <div class="dashboard-content">
+                <div class="dashboard-card">
+                    <h3>Welcome to Your Dashboard</h3>
+                    <p>
+                        This dashboard will display your recent rice classification runs, uploaded samples,
+                        and summary statistics once the backend is connected.
+                    </p>
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-chart-pie"></i>
+                            <div class="stat-info">
+                                <h4>Total Analyses</h4>
+                                <p class="stat-number">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-check-circle"></i>
+                            <div class="stat-info">
+                                <h4>Completed</h4>
+                                <p class="stat-number">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <div class="stat-info">
+                                <h4>In Progress</h4>
+                                <p class="stat-number">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recent-activity">
+                        <h4>Recent Activity</h4>
+                        <p>No recent activity yet. Run your first classification to see logs here.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>SpectralQ</h3>
+                    <p>Intelligent Rice Classification System</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#try-classifier">Try Classifier</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-social">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 SpectralQ – Spectroscopic Rice Classification System</p>
+                <p>Built for Academic & Research Use</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Your existing JS logic -->
+    <script src="script.js"></script>
+</body>
+</html>
